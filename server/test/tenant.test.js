@@ -313,6 +313,18 @@ test('platform events and client events never mix hosts', async () => {
   const rightHost = await call('POST', '/auth/code', { host: 'ccam.my', body: JSON.stringify({ code, want: 'guest' }), headers: { 'content-type': 'application/json' } });
   assert.equal(rightHost.status, 200);
 
+  // CCAM Photographer app: code only at ccam.my, the reply names the event's own host, the token works there
+  const pcode = clientEv.json.event.codes.photographer;
+  const appLogin = await call('POST', '/auth/code', { host: 'ccam.my', body: JSON.stringify({ code: pcode, name: 'Aiman', want: 'photographer', app: true }), headers: { 'content-type': 'application/json' } });
+  assert.equal(appLogin.status, 200, appLogin.text);
+  assert.equal(appLogin.json.server, 'https://passion.ccam.my');
+  assert.ok(appLogin.json.token);
+  const shootThere = await call('GET', '/api/shoot', { host: 'passion.ccam.my', headers: { authorization: `Bearer ${appLogin.json.token}` } });
+  assert.equal(shootThere.status, 200, shootThere.text);
+  // a custom code can never reuse another event's code (any role, any organiser)
+  const clash = await asJson('PATCH', `/api/admin/events/${platformEv.json.event.id}`, { codes: { photographer: pcode } });
+  assert.equal(clash.status, 409);
+
   const livePlatform = await call('GET', '/api/live-status', { host: 'ccam.my' });
   const liveTenant = await call('GET', '/api/live-status', { host: 'passion.ccam.my' });
   assert.deepEqual(livePlatform.json.live.map((e) => e.name), ['CCAM Event']);

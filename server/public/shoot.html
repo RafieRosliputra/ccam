@@ -51,7 +51,7 @@
     </dl>
     <a class="btn app-btn hidden" id="appBtn">Return to app</a>
     <div class="apk hidden" id="apkBox">
-      <a class="btn ghost" id="apkBtn" href="/api/shoot/app.apk" download>Download JS Tether app (Android)</a>
+      <a class="btn ghost" id="apkBtn" href="/api/shoot/app.apk" download>Download CCAM Photographer app (Android)</a>
       <p class="small muted" style="margin:0">For Android phones tethered to the camera. Install it, then sign in with the same photographer code and name.</p>
     </div>
     <button class="btn" id="up">Upload photos from this phone</button>
@@ -107,10 +107,10 @@ async function show() {
   // Back to JS Tether with the session token (only when the app opened this page).
   api('GET', '/api/shoot/app').then(({ apk }) => {
     if (!apk || fromApp) return;
-    $('#apkBtn').textContent = `Download JS Tether ${apk.version} (Android, ${Math.max(1, Math.round(apk.size / 1024))} KB)`;
+    $('#apkBtn').textContent = `Download CCAM Photographer ${apk.version} (Android, ${Math.max(1, Math.round(apk.size / 1024))} KB)`;
     $('#apkBox').classList.remove('hidden');
   }).catch(() => {});
-  if (fromApp && appToken) { $('#appBtn').classList.remove('hidden'); $('#appBtn').href = `jstether://auth?token=${encodeURIComponent(appToken)}`; }
+  if (fromApp && appToken) { $('#appBtn').classList.remove('hidden'); $('#appBtn').href = `ccamshoot://auth?token=${encodeURIComponent(appToken)}`; }
 }
 $('#out').onclick = async () => { await api('POST', '/auth/logout', { role: 'photographer' }); try { sessionStorage.removeItem('lp-app-token'); } catch {} location.reload(); };
 

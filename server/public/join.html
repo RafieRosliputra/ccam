@@ -17,17 +17,17 @@
 <body>
 <main class="box">
   <h1>Photographer sign-in</h1>
-  <p class="muted" id="msg">Opening the JS Tether app…</p>
-  <a class="btn" id="open" href="#">Open in JS Tether app</a>
+  <p class="muted" id="msg">Opening the CCAM Photographer app…</p>
+  <a class="btn" id="open" href="#">Open in CCAM Photographer app</a>
   <a class="btn ghost" id="web" href="#">Continue on the web instead</a>
-  <p class="small muted">App not installed? Continue on the web, sign in, and download JS Tether from the photographer page.</p>
+  <p class="small muted">App not installed? Continue on the web, sign in, and download the CCAM Photographer app from the photographer page.</p>
 </main>
 <script>
 const code = (location.pathname.match(/\/join\/(\d{6})/) || [])[1] || '';
 const web = `/c/${code}?r=p`;
 document.getElementById('web').href = web;
-const deep = `jstether://login?code=${code}`;
-const intentUrl = `intent://login?code=${code}#Intent;scheme=jstether;package=com.johorstudio.tether;S.browser_fallback_url=${encodeURIComponent(location.origin + web)};end`;
+const deep = `ccamshoot://login?code=${code}`;
+const intentUrl = `intent://login?code=${code}#Intent;scheme=ccamshoot;package=com.johorstudio.ccam;S.browser_fallback_url=${encodeURIComponent(location.origin + web)};end`;
 const android = /Android/i.test(navigator.userAgent);
 document.getElementById('open').href = android ? intentUrl : deep;
 if (!code) document.getElementById('msg').textContent = 'This link is not valid.';

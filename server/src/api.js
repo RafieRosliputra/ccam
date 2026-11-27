@@ -198,7 +198,8 @@ r('POST', '/auth/code', async (req, res) => {
   const { token, role, session, event } = auth.loginWithCode({ code: body.code, name: body.name, want, ip: clientIp(req), allowed: tenantNow.kind === 'tenant' ? allowed : null });
   const next = role === 'guest' ? `/e/${event.public_token}` : role === 'photographer' ? '/shoot' : '/panel';
   const out = { role, next, event: publicEventJson(event) };
-  if (role === 'photographer') Object.assign(out, { slot: session.slot, name: session.name, eventId: event.id });
+  // server = the event's own host: the CCAM Photographer app signs in at ccam.my with the code only, then works there.
+  if (role === 'photographer') Object.assign(out, { slot: session.slot, name: session.name, eventId: event.id, server: eventBase(event) });
   if (body.app) out.token = token; // the Android app keeps it as a bearer token
   sendJson(res, 200, out, { 'set-cookie': auth.sessionCookie(role, token, event) });
 });
@@ -413,7 +414,7 @@ r('GET', '/api/shoot/app.apk', (req, res) => {
   sendApk(req, res, m);
 });
 // Old v3 app route, kept so a v3 app gets a clear message.
-r('POST', '/api/events/:id/uploads', () => fail(426, 'Update JS Tether: this event uses photographer codes now'));
+r('POST', '/api/events/:id/uploads', () => fail(426, 'Update the photographer app: this event uses photographer codes now'));
 
 r('POST', '/api/e/:token/uploads', async (req, res, { params }) => {
   const ev = eventByToken(params.token);

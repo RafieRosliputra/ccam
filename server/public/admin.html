@@ -94,7 +94,7 @@
       <div class="elist-head"><h1 style="margin:0;font-size:20px">EVENTS</h1><button class="btn small" id="newBtn">+ New event</button></div>
       <p class="small muted" style="margin:0" id="liveNote"></p>
       <div class="apkcard hidden" id="apkCard">
-        <div><b>JS Tether app</b> <span class="small muted" id="apkVer"></span></div>
+        <div><b>CCAM Photographer app</b> <span class="small muted" id="apkVer"></span></div>
         <div class="small muted" id="apkSource">Source: default (GitHub Releases)</div>
         <div class="row"><a class="btn small" href="/api/admin/app.apk" download id="apkDl">Download APK</a><button class="btn small ghost" id="apkRefresh">Check for update</button></div>
         <div class="row"><input class="input" id="apkUrl" type="url" placeholder="https://github.com/owner/repo or a direct .apk URL" style="flex:1 1 180px;min-width:0;padding:6px 8px"><button class="btn small" id="apkSetUrl">Pautkan</button><button class="btn small ghost" id="apkReset">Reset default</button></div>
@@ -150,7 +150,7 @@ async function start() {
   setInterval(loadEvents, 30000);
   showApk(await api('GET', '/api/admin/app').catch(() => ({})));
   adminBgCard();
-  $('#apkRefresh').onclick = async () => { $('#apkRefresh').disabled = true; const r = await api('POST', '/api/admin/app/refresh').catch((e) => { toast(e.message); return {}; }); showApk(r); toast(r.apk ? `JS Tether ${r.apk.version} is the newest` : 'No APK found'); $('#apkRefresh').disabled = false; };
+  $('#apkRefresh').onclick = async () => { $('#apkRefresh').disabled = true; const r = await api('POST', '/api/admin/app/refresh').catch((e) => { toast(e.message); return {}; }); showApk(r); toast(r.apk ? `CCAM Photographer ${r.apk.version} is the newest` : 'No APK found'); $('#apkRefresh').disabled = false; };
   $('#apkSetUrl').onclick = async () => {
     const url = $('#apkUrl').value.trim();
     if (!url) { toast('Enter a URL first'); return; }
@@ -252,7 +252,7 @@ function render() {
       <h3>Codes for the big screen</h3>
       <div class="codes">
         ${codeCard('Guests', 'public', e.codes.public, admin, 'Shown on the LED screen. Changes every time the event goes live or closes.')}
-        ${codeCard('Photographers', 'photographer', e.codes.photographer, admin, 'For JS Tether and photographers. Do not show on screen.')}
+        ${codeCard('Photographers', 'photographer', e.codes.photographer, admin, 'For the CCAM Photographer app. Unique across all events. Do not show on screen.')}
         ${admin ? codeCard('Organiser', 'client', e.codes.client, admin, 'Give to the client. Works until 7 days after the event.') : ''}
       </div>
       <div class="row">
